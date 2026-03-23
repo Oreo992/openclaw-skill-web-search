@@ -24,6 +24,7 @@ python3 {{SKILL_DIR}}/scripts/web_search.py [OPTIONS] "query"
 
 | Flag | Effect | Best For |
 |------|--------|----------|
+| `--provider P` | Select provider: `dashscope` (default) or `tavily` | Switch search backend |
 | _(none)_ | Fast turbo search | Quick facts, weather, person lookup |
 | `--deep` | Multi-source verification (max strategy) | Research, reports, fact-checking |
 | `--agent` | Multi-round retrieval + synthesis | Complex questions needing iterative search |
@@ -31,6 +32,8 @@ python3 {{SKILL_DIR}}/scripts/web_search.py [OPTIONS] "query"
 | `--images` | Image+text mixed output (uses qwen-plus-latest) | Visual references, product images, diagrams |
 | `--fresh N` | Only results from last N days (7/30/180/365) | Breaking news, recent events |
 | `--sites "a.com,b.com"` | Restrict to specific domains | Domain-specific research |
+
+**Note:** `--deep`, `--agent`, `--think`, and `--images` are DashScope-only features and are ignored when `--provider tavily` is used. The provider can also be set via the `SEARCH_PROVIDER` env var (`dashscope` or `tavily`). When using Tavily, the `TAVILY_API_KEY` env var must be set.
 
 ## Combining Options
 
@@ -75,6 +78,13 @@ python3 {{SKILL_DIR}}/scripts/web_search.py --sites "github.com" "query"
 ## Error Handling
 
 If the script fails:
+
+**DashScope provider:**
 1. Check network: `curl -s https://dashscope.aliyuncs.com > /dev/null && echo OK`
 2. Check Python package: `python3 -c "import openai; print(openai.__version__)"`
 3. Check env var: `DASHSCOPE_API_KEY` must be set in the process environment
+
+**Tavily provider:**
+1. Check network: `curl -s https://api.tavily.com > /dev/null && echo OK`
+2. Check Python package: `python3 -c "import tavily; print('OK')"`
+3. Check env var: `TAVILY_API_KEY` must be set in the process environment
