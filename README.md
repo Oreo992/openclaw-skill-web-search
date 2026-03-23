@@ -37,10 +37,30 @@ echo 'export DASHSCOPE_API_KEY="sk-your-api-key-here"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-### 3. Install Python dependency
+#### Tavily (optional alternative provider)
+
+Get your API key from [Tavily](https://app.tavily.com/) (1,000 free API credits/month).
+
+```bash
+export TAVILY_API_KEY="tvly-your-api-key-here"
+```
+
+To use Tavily as the default provider:
+
+```bash
+export SEARCH_PROVIDER="tavily"
+```
+
+### 3. Install Python dependencies
 
 ```bash
 pip install openai
+```
+
+To also use the Tavily search provider:
+
+```bash
+pip install tavily-python
 ```
 
 ### 4. Update SKILL.md paths
@@ -86,6 +106,9 @@ python3 scripts/web_search.py --fresh 7 "breaking news today"
 
 # Restrict to sites
 python3 scripts/web_search.py --sites "github.com,stackoverflow.com" "python async tutorial"
+
+# Use Tavily provider
+python3 scripts/web_search.py --provider tavily "latest AI news"
 ```
 
 ## File Structure
@@ -101,5 +124,6 @@ web-search/
 ## Requirements
 
 - Python 3.8+
-- `openai` Python package
-- DashScope API key (free tier available)
+- `openai` Python package (for DashScope provider)
+- `tavily-python` Python package (for Tavily provider, optional)
+- DashScope API key (free tier available) — or Tavily API key (1,000 free credits/month)
