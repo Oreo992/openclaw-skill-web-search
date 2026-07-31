@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> This Skill has moved to [`Oreo992/skills`](https://github.com/Oreo992/skills/tree/main/skills/web-search). This repository is retained as a read-only archive.
+
 # web-search
 
 Real-time web search skill for [OpenClaw](https://github.com/nicepkg/openclaw), powered by [DashScope](https://dashscope.aliyuncs.com/) Qwen API.
